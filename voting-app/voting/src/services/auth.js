@@ -1,0 +1,26 @@
+// services/auth.js
+import axios from 'axios';
+
+const API_URL = 'http://your-api-url.com/api/auth';
+
+export const loginUser = async (credentials) => {
+  try {
+    const response = await axios.post(`${API_URL}/login`, credentials);
+    return response.data;
+  } catch (error) {
+    throw new Error(error.response?.data?.message || 'Login failed');
+  }
+};
+
+export const registerUser = async (userData) => {
+  try {
+    const response = await axios.post(`${API_URL}/register`, userData);
+    return response.data;
+  } catch (error) {
+    throw new Error(error.response?.data?.message || 'Registration failed');
+  }
+};
+
+export const logoutUser = async () => {
+  // Implement logout API call if needed
+};
